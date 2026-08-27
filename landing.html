@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#080808"/>
+<title>Studyspace — Track your studies</title>
+<meta name="description" content="Track your Scaler & IITM journey. Streaks, grades, questions solved — all in one place. Free forever."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="icons/icon-192.png"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#f5f5f5;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:6px}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;display:flex;align-items:center;justify-content:space-between;background:#080808e0;backdrop-filter:blur(20px);border-bottom:1px solid #1e1e1e}
+.nav-logo{display:flex;align-items:center;gap:10;padding:16px 0}
+.nav-dot{width:28px;height:28px;border-radius:8px;background:#4ade8010;border:1.5px solid #4ade8030;display:flex;align-items:center;justify-content:center}
+.nav-dot-inner{width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.nav-brand{font-size:15px;font-weight:800;color:#f5f5f5;letter-spacing:-.3px;margin-left:10px}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{color:#9ca3af;font-size:13px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:10px;transition:color .2s}
+.nav-link:hover{color:#f5f5f5}
+.btn-nav{background:#4ade8015;border:1.5px solid #4ade80;color:#4ade80;font-size:13px;font-weight:600;padding:8px 20px;border-radius:10px;text-decoration:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.btn-nav:hover{background:#4ade80;color:#0a0a0a}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:#4ade8010;border:1px solid #4ade8030;color:#4ade80;font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;margin-bottom:28px;letter-spacing:.02em}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-title{font-size:clamp(42px,7vw,80px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px;max-width:800px}
+.hero-title span{color:#4ade80;text-shadow:0 0 40px #4ade8050}
+.hero-sub{font-size:clamp(16px,2.5vw,20px);color:#9ca3af;line-height:1.65;max-width:520px;margin:0 auto 44px;font-weight:400}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.btn-primary{background:#4ade80;color:#0a0a0a;font-size:15px;font-weight:700;padding:14px 32px;border-radius:14px;text-decoration:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:9px;border:none;box-shadow:0 4px 24px #4ade8030}
+.btn-primary:hover{background:#22c55e;box-shadow:0 6px 32px #4ade8050;transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:#f5f5f5;font-size:15px;font-weight:600;padding:14px 32px;border-radius:14px;text-decoration:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:9px;border:1.5px solid #2a2a2a}
+.btn-secondary:hover{border-color:#4b5563;background:#111}
+.hero-note{font-size:12px;color:#4b5563;margin-top:16px}
+.hero-note a{color:#4ade80;text-decoration:none}
+
+/* Glow orbs */
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:orb 18s ease-in-out infinite}
+.orb1{width:600px;height:600px;top:-20%;left:10%;background:radial-gradient(circle,#4ade8008 0%,transparent 65%)}
+.orb2{width:500px;height:500px;bottom:-10%;right:5%;background:radial-gradient(circle,#60a5fa06 0%,transparent 65%);animation-direction:reverse;animation-duration:22s}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(10px,-10px) scale(1.05)}}
+
+/* Grid bg */
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(#1e1e1e 1px,transparent 1px),linear-gradient(90deg,#1e1e1e 1px,transparent 1px);background-size:60px 60px;opacity:.04;pointer-events:none}
+
+/* Install steps */
+.steps-section{padding:80px 24px;max-width:900px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.2em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:"";width:3px;height:16px;background:#4ade80;border-radius:3px;box-shadow:0 0 8px #4ade8080;display:block}
+.section-title{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.section-sub{font-size:15px;color:#9ca3af;line-height:1.65;max-width:480px;margin-bottom:48px}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step-card{background:#111;border:1.5px solid #1e1e1e;border-radius:16px;padding:22px 24px;transition:border-color .2s}
+.step-card:hover{border-color:#2a2a2a}
+.step-num{width:36px;height:36px;border-radius:10px;background:#4ade8015;border:1.5px solid #4ade8030;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#4ade80;margin-bottom:14px}
+.step-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.step-desc{font-size:13px;color:#6b7280;line-height:1.6}
+.step-desc code{background:#1e1e1e;color:#9ca3af;padding:1px 6px;border-radius:5px;font-size:12px}
+
+/* Platform tabs */
+.platform-tabs{display:flex;gap:8px;margin-bottom:28px}
+.ptab{padding:8px 20px;border-radius:10px;border:1.5px solid #1e1e1e;background:transparent;color:#6b7280;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.ptab.active{border-color:#4ade8060;background:#4ade8015;color:#4ade80}
+.platform-content{display:none}
+.platform-content.active{display:block}
+
+/* Features */
+.features-section{padding:80px 24px;max-width:900px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.feature-card{background:#111;border:1.5px solid #1e1e1e;border-radius:16px;padding:22px 24px}
+.feature-icon{font-size:22px;margin-bottom:12px;color:#4ade80}
+.feature-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.feature-desc{font-size:13px;color:#6b7280;line-height:1.6}
+
+/* Stats bar */
+.stats-bar{background:#111;border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;padding:32px 24px;margin:20px 0}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;text-align:center}
+.stat-val{font-size:32px;font-weight:800;color:#4ade80;letter-spacing:-1px;line-height:1}
+.stat-lbl{font-size:12px;color:#4b5563;font-weight:600;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+
+/* CTA bottom */
+.cta-section{padding:80px 24px;text-align:center;max-width:600px;margin:0 auto}
+
+/* Footer */
+footer{border-top:1px solid #1e1e1e;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .foot-brand{font-size:14px;font-weight:700;color:#f5f5f5}
+footer .foot-links{display:flex;gap:20px}
+footer .foot-link{font-size:13px;color:#4b5563;text-decoration:none;transition:color .2s}
+footer .foot-link:hover{color:#9ca3af}
+footer .foot-note{font-size:12px;color:#2d2d2d}
+
+/* Mobile */
+@media(max-width:600px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero-title{letter-spacing:-1px}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary,.btn-secondary{width:100%;max-width:300px;justify-content:center}
+  .steps-section,.features-section{padding:60px 20px}
+  footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-dot"><div class="nav-dot-inner"></div></div>
+    <span class="nav-brand">studyspace</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#install" class="nav-link">Install</a>
+    <a href="./index.html" class="btn-nav">Open App →</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="grid-bg"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Free · Works offline · Syncs everywhere
+  </div>
+
+  <h1 class="hero-title">
+    Your study journey,<br/><span>tracked beautifully</span>
+  </h1>
+
+  <p class="hero-sub">
+    Built for Scaler & IITM students. Track streaks, log daily sessions, record grades across all 4 years, and stay motivated with milestones.
+  </p>
+
+  <div class="hero-btns">
+    <a href="./index.html" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Open Studyspace
+    </a>
+    <a href="#install" class="btn-secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Install as App
+    </a>
+  </div>
+  <p class="hero-note">No app store needed · <a href="#install">Install directly from browser</a></p>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div><div class="stat-val">60+</div><div class="stat-lbl">Daily quotes</div></div>
+    <div><div class="stat-val">36</div><div class="stat-lbl">Milestones to earn</div></div>
+    <div><div class="stat-val">4 yrs</div><div class="stat-lbl">Full grade tracking</div></div>
+    <div><div class="stat-val">100%</div><div class="stat-lbl">Free forever</div></div>
+  </div>
+</div>
+
+<!-- Features -->
+<section class="features-section" id="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Everything you need</h2>
+  <p class="section-sub">Built specifically for students juggling two degrees at once.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">◈</div>
+      <div class="feature-title">Daily streak tracking</div>
+      <div class="feature-desc">Log every study session. Build and maintain streaks. See your entire year of activity on a GitHub-style heatmap.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◆</div>
+      <div class="feature-title">Scaler grade book</div>
+      <div class="feature-desc">4 years × 4 terms. Enter and edit your scores for every term across all 4 years of Scaler.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▲</div>
+      <div class="feature-title">IITM grade book</div>
+      <div class="feature-desc">4 years × 2 semesters. Keep track of all your IITM scores in one clean place.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✎</div>
+      <div class="feature-title">Questions solved</div>
+      <div class="feature-desc">Log how many questions you solved daily. The heatmap gets brighter the more you grind.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">★</div>
+      <div class="feature-title">36 milestones</div>
+      <div class="feature-desc">Unlock achievements as you study — from your first day to 365-day streaks to completing all grades.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">↗</div>
+      <div class="feature-title">Cross-device sync</div>
+      <div class="feature-desc">Sign in with Google. Your data syncs instantly between your phone, tablet, and desktop.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Install -->
+<section class="steps-section" id="install">
+  <div class="section-label">Install</div>
+  <h2 class="section-title">Install as a real app</h2>
+  <p class="section-sub">No app store. No download. Just install directly from your browser in seconds.</p>
+
+  <div class="platform-tabs">
+    <button class="ptab active" onclick="showPlatform('windows')">Windows</button>
+    <button class="ptab" onclick="showPlatform('android')">Android</button>
+    <button class="ptab" onclick="showPlatform('mac')">Mac</button>
+  </div>
+
+  <div id="windows" class="platform-content active">
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Open in Chrome or Edge</div>
+        <div class="step-desc">Visit this page in Google Chrome or Microsoft Edge on your Windows PC.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Click the install icon</div>
+        <div class="step-desc">Look for the <code>⊕</code> install icon in the address bar (right side). Click it.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Click Install</div>
+        <div class="step-desc">A popup appears — click <code>Install</code>. Studyspace opens as its own window and appears in your Start Menu.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="android" class="platform-content">
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Open in Chrome</div>
+        <div class="step-desc">Open this page in Google Chrome on your Android phone. Samsung Browser or Firefox won't work.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Tap the menu</div>
+        <div class="step-desc">Tap the three dots <code>⋮</code> in the top right corner of Chrome.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Add to Home Screen</div>
+        <div class="step-desc">Tap <code>Add to Home Screen</code> → <code>Add</code>. The app icon appears on your home screen like a real app.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mac" class="platform-content">
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Open in Chrome</div>
+        <div class="step-desc">Visit this page in Google Chrome on your Mac. Safari doesn't support PWA install properly.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Click the install icon</div>
+        <div class="step-desc">Look for the <code>⊕</code> install icon in the address bar on the right side.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Click Install</div>
+        <div class="step-desc">Click <code>Install</code> in the popup. Studyspace opens as its own app and appears in your Applications folder.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="justify-content:center">Get started</div>
+  <h2 class="section-title">Start your streak today</h2>
+  <p style="font-size:15px;color:#9ca3af;line-height:1.65;margin-bottom:36px">Sign in with Google, log your first session, and build the habit that gets you to your degree.</p>
+  <a href="./index.html" class="btn-primary" style="font-size:16px;padding:16px 40px">
+    Open Studyspace →
+  </a>
+  <p class="hero-note" style="margin-top:16px">Free forever · No credit card · Works offline</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <div class="foot-brand">✦ studyspace</div>
+    <div style="font-size:12px;color:#2d2d2d;margin-top:4px">Built for Scaler & IITM students</div>
+  </div>
+  <div class="foot-links">
+    <a href="./index.html" class="foot-link">Open App</a>
+    <a href="#install" class="foot-link">Install Guide</a>
+    <a href="#features" class="foot-link">Features</a>
+  </div>
+  <div class="foot-note">Free forever · Powered by Firebase</div>
+</footer>
+
+<script>
+function showPlatform(id){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.platform-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
